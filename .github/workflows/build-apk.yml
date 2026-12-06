@@ -1,3 +1,4 @@
+
 name: Build Liberian Legal Reference Library APK
 
 on:
@@ -26,6 +27,31 @@ jobs:
 
       - name: Extract Android project
         run: unzip -q Liberian_Legal_Reference_Library_Android_Project.zip
+
+      - name: Set Java compilation target to 17
+        working-directory: liberian-legal-reference-library
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          p = Path("app/build.gradle.kts")
+          s = p.read_text()
+
+          if "sourceCompatibility" not in s:
+              s = s.replace(
+                  "android {",
+                  """android {
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }""",
+                  1
+              )
+              p.write_text(s)
+
+          if "sourceCompatibility" not in s:
+              raise SystemExit("Could not configure Java 17")
+          PY
 
       - name: Build APK
         working-directory: liberian-legal-reference-library
