@@ -28,6 +28,12 @@ jobs:
       - name: Extract Android project
         run: unzip -q Liberian_Legal_Reference_Library_Android_Project.zip -d android-project
 
+      - name: Install custom app icon
+        run: |
+          unzip -q Liberian_Court_Reference_Library_Android_Icons.zip -d icon-resources
+          mkdir -p android-project/liberian-legal-reference-library/app/src/main/res
+          cp -R icon-resources/app/src/res/. android-project/liberian-legal-reference-library/app/src/main/res/
+          
       - name: Build debug APK
         working-directory: android-project/liberian-legal-reference-library
         run: gradle assembleDebug
