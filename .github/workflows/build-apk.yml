@@ -26,6 +26,20 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
+      
+      - name: Set custom launcher icon
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android-project/liberian-legal-reference-library/app/src/AndroidManifest.xml")
+          s = p.read_text()
+          s = s.replace(
+              '<application ',
+              '<application android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" ',
+              1
+          )
+          p.write_text(s)
+          PY
         run: unzip -q Liberian_Legal_Reference_Library_Android_Project.zip -d android-project
 
       - name: Install custom app icon
